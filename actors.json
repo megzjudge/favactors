@@ -205,6 +205,25 @@
     ]
   },
   {
+    "name": "Florence Pugh",
+    "photo": "FlorencePugh",
+    "initials": "FP",
+    "imdb": "https://www.imdb.com/name/nm6073955/",
+    "tmdb": "https://www.themoviedb.org/movie/530385-midsommar",
+    "wiki": "https://en.wikipedia.org/wiki/Florence_Pugh",
+    "grokipedia": "https://grokipedia.com/page/Florence_Pugh",
+    "favs": [
+      {
+        "t": "Thunderbolts*",
+        "u": "https://www.imdb.com/title/tt20969586/"
+      },
+      {
+        "t": "Oppenheimer",
+        "u": "https://www.imdb.com/title/tt15398776/"
+      }
+    ]
+  },
+  {
     "name": "Vin Diesel",
     "photo": "VinDiesel",
     "initials": "VD",
@@ -368,11 +387,34 @@
     ]
   },
   {
+    "name": "Cillian Murphy",
+    "photo": "CillianMurphy",
+    "initials": "CM",
+    "imdb": "https://www.imdb.com/name/nm0614165/",
+    "tmdb": "https://www.themoviedb.org/person/2037-cillian-murphy",
+    "wiki": "https://en.wikipedia.org/wiki/Cillian_Murphy",
+    "grokipedia": "https://grokipedia.com/page/Cillian_Murphy",
+    "favs": [
+      {
+        "t": "28 Days Later",
+        "u": "https://www.imdb.com/title/tt0289043/"
+      },
+      {
+        "t": "Oppenheimer",
+        "u": "https://www.imdb.com/title/tt15398776/"
+      },
+      {
+        "t": "Peaky Blinders",
+        "u": "https://www.imdb.com/title/tt2442560/"
+      }
+    ]
+  },
+  {
     "name": "Aidan Gallagher",
     "photo": "AidanGallagher",
     "initials": "AG",
     "imdb": "https://www.imdb.com/name/nm6200897/",
-    "tmdb": "https://www.themoviedb.org/person/1394116-aidan-gallagher",
+    "tmdb": "https://www.themoviedb.org/person/1520843-aidan-gallagher",
     "wiki": "https://en.wikipedia.org/wiki/Aidan_Gallagher",
     "grokipedia": "https://grokipedia.com/page/Aidan_Gallagher",
     "favs": [
