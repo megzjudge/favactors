@@ -44,7 +44,8 @@
   "HaydenChristensen": "images/HaydenChristensen.jpg",
   "ChrisEvans": "images/ChrisEvans.jpg",
   "RyanPhillippe": "images/RyanPhillippe.jpg",
-  "AlexanderSiddig": "images/AlexanderSiddig.jpg"
+  "AlexanderSiddig": "images/AlexanderSiddig.jpg",
+  "FlorencePugh": "images/FlorencePugh.jpg"
 };
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
