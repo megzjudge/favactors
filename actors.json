@@ -131,7 +131,7 @@
         "u": "https://www.imdb.com/title/tt0399295/"
       },
       {
-        "t": "Ã¢ÂÂª Thirty Seconds to Mars",
+        "t": "ÃÂ¢ÃÂÃÂª Thirty Seconds to Mars",
         "u": "https://www.youtube.com/watch?v=8yvGCAvOAfM"
       }
     ]
@@ -733,5 +733,15 @@
         "u": "https://www.imdb.com/title/tt0139134/"
       }
     ]
+  },
+  {
+    "name": "Alexander Siddig",
+    "photo": "AlexanderSiddig",
+    "initials": "AS",
+    "imdb": "https://www.imdb.com/name/nm0796502/",
+    "tmdb": "https://www.themoviedb.org/person/2957-alexander-siddig",
+    "wiki": "https://en.wikipedia.org/wiki/Alexander_Siddig",
+    "grokipedia": "https://grokipedia.com/page/Alexander_Siddig",
+    "favs": []
   }
 ]
