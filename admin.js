@@ -309,13 +309,14 @@
           autofillStatus.textContent = res.data.error || "Lookup failed";
           return;
         }
-        var found = [];
-        if (res.data.tmdb) { tmdbInput.value = res.data.tmdb; found.push("TMDB"); }
-        if (res.data.wiki) { wikiInput.value = res.data.wiki; found.push("Wikipedia"); }
-        if (res.data.grokipedia) { grokipediaInput.value = res.data.grokipedia; found.push("Grokipedia"); }
-        autofillStatus.textContent = found.length
-          ? "Filled " + found.join(", ") + " — best guesses, please check them"
-          : "No matches found";
+      var found = [];
+      if (res.data.tmdb) { tmdbInput.value = res.data.tmdb; found.push("TMDB"); }
+      if (res.data.wiki) { wikiInput.value = res.data.wiki; found.push("Wikipedia"); }
+      if (res.data.grokipedia) { grokipediaInput.value = res.data.grokipedia; found.push("Grokipedia"); }
+      updatePullCreditsBtnState();
+      autofillStatus.textContent = found.length
+        ? "Filled " + found.join(", ") + " — best guesses, please check them"
+        : "No matches found";
       })
       .catch(function () {
         autofillLinksBtn.disabled = false;
