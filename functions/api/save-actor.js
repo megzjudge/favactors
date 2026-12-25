@@ -42,15 +42,9 @@ export async function onRequestPost({ request, env }) {
     }
   }
 
-  // originalName (set when editing) targets the entry being replaced even if
-  // the name itself was also changed in this save.
   const matchName = originalName || name;
   const existingIdx = actors.findIndex((a) => a.name.toLowerCase() === matchName.toLowerCase());
   const existingEntry = existingIdx >= 0 ? actors[existingIdx] : null;
-
-  if (!imageData && !existingEntry) {
-    return json({ error: "No cropped image received" }, 400);
-  }
 
   const filesToCommit = [];
   let key;
@@ -87,8 +81,7 @@ export async function onRequestPost({ request, env }) {
     filesToCommit.push({ path: "script.js", content: scriptText, encoding: "utf-8" });
     filesToCommit.push({ path: imagePath, content: imageData, encoding: "base64" });
   } else {
-    // No new photo picked — keep whatever this actor already has (possibly none).
-    key = existingEntry.photo || "";
+    key = (existingEntry && existingEntry.photo) || "";
   }
 
   const entry = {
