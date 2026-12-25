@@ -1,4 +1,4 @@
-import { verifySession } from "../../_lib/auth.js";
+import { verifySession } from "../_lib/auth.js";
 
 export async function onRequestPost({ request, env }) {
   if (!(await verifySession(request, env.AUTH))) {
