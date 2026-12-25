@@ -1,21 +1,34 @@
-app.post("/api/delete-actor", (req, res) => {
-  const { name } = req.body;
-  const data = JSON.parse(fs.readFileSync("actors.json", "utf8"));
-  const idx = data.findIndex(a => a.name === name);
-  if (idx === -1) return res.status(404).json({ error: "Not found" });
+import { verifySession } from "../../_lib/auth.js";
+import { env } from "cloudflare:workers";
 
-  const actor = data[idx];
-  data.splice(idx, 1);
-  fs.writeFileSync("actors.json", JSON.stringify(data, null, 2));
-
-  // remove photo if present
-  if (actor.photo) {
-    const imgPath = path.join(__dirname, "images", actor.photo + ".jpg");
-    if (fs.existsSync(imgPath)) fs.unlinkSync(imgPath);
+export async function onRequestPost({ request, env }) {
+  if (!(await verifySession(request, env.AUTH))) {
+    return json({ error: "Unauthorized" }, 401);
   }
 
-  // commit if you're tracking in git (same as your save endpoint)
-  const commit = execSync("git add -A && git commit -m 'delete " + name + "' --quiet").toString().trim();
+  const { name } = await request.json();
+  if (!name) return json({ error: "Missing name" }, 400);
 
-  res.json({ commit });
-});
+  const raw = await env.ACTORS.get("actors.json", "json");
+  if (!raw) return json({ error: "actors.json not found" }, 500);
+
+  const idx = raw.findIndex(a => a.name === name);
+  if (idx === -1) return json({ error: "Not found" }, 404);
+
+  const actor = raw[idx];
+  raw.splice(idx, 1);
+  await env.ACTORS.put("actors.json", JSON.stringify(raw, null, 2));
+
+  if (actor.photo) {
+    await env.IMAGES.delete(actor.photo + ".jpg");
+  }
+
+  return json({ commit: "deleted" });
+}
+
+function json(obj, status = 200) {
+  return new Response(JSON.stringify(obj), {
+    status,
+    headers: { "Content-Type": "application/json" },
+  });
+}   
