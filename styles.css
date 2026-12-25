@@ -306,6 +306,7 @@ a:focus-visible, .node:focus-visible, .icon-link:focus-visible, .close-btn:focus
   place-items: center;
   transition: background .15s ease, transform .15s ease;
 }
+
 .icon-link:hover{ background: rgba(147,112,219,.22); transform: translateY(-1px); }
 .icon-link img{ width: 1.5rem; height: 1.5rem; object-fit: contain; display: block; }
 .icon-link .mark{
@@ -334,13 +335,43 @@ a:focus-visible, .node:focus-visible, .icon-link:focus-visible, .close-btn:focus
   flex-direction: column;
   gap: .8rem;
 }
+
 .fav-list li{
   padding-left: .9rem;
   border-left: 2px solid var(--glow-soft);
   font-size: .95rem;
   line-height: 1.5;
 }
-.fav-list a{ font-weight: 600; }
+
+.fav-list a { 
+  font-weight: 600; 
+}
+
+#deleteActorBtn {
+  margin-top: .6rem;
+  padding: .45em 1.1em;
+  font-size: .78rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-family: inherit;
+  color: #ffb3b3;
+  background: rgba(180, 40, 40, .12);
+  border: 1px solid rgba(180, 40, 40, .35);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background .15s ease, box-shadow .15s ease, color .15s ease;
+}
+
+#deleteActorBtn:hover:not(:disabled) {
+  background: rgba(180, 40, 40, .24);
+  color: #ffd4d4;
+  box-shadow: 0 0 12px rgba(180, 40, 40, .25);
+}
+
+#deleteActorBtn:disabled {
+  opacity: .45;
+  cursor: default;
+}
 
 @media (prefers-reduced-motion: reduce){
   .node, .card, .overlay, .hint{ transition-duration: .01ms !important; }
