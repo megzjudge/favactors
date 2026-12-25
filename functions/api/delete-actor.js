@@ -21,53 +21,62 @@ export async function onRequestPost({ request, env }) {
   const name = (body.name || "").trim();
   if (!name) return json({ error: "Name is required" }, 400);
 
-  let actorsFile;
+  const key = sanitizeKey(name);
+  if (!key) return json({ error: "Name produced an empty key" }, 400);
+
+  // Read the index
+  let indexFile;
   try {
-    actorsFile = await getFile(OWNER, REPO, BRANCH, "actors.json", env.GITHUB_TOKEN);
+    indexFile = await getFile(OWNER, REPO, BRANCH, "actors/index.json", env.GITHUB_TOKEN);
   } catch (e) {
-    return json({ error: "Could not read repo files: " + e.message }, 502);
+    return json({ error: "Could not read index: " + e.message }, 502);
   }
 
-  let actors;
+  let index;
   try {
-    actors = JSON.parse(actorsFile.content || "[]");
+    index = JSON.parse(indexFile.content || "[]");
   } catch (e) {
-    if (!actorsFile.content.trim()) {
-      actors = [];
-    } else {
-      return json({ error: "actors.json is not valid JSON: " + e.message }, 500);
-    }
+    if (!indexFile.content.trim()) index = [];
+    else return json({ error: "actors/index.json is not valid JSON: " + e.message }, 500);
   }
 
-  const idx = actors.findIndex((a) => a.name.toLowerCase() === name.toLowerCase());
+  const idx = index.findIndex((a) => a.key === key);
   if (idx === -1) return json({ error: "Not found" }, 404);
 
-  const actor = actors[idx];
-  actors.splice(idx, 1);
+  // Read the actor file to get the photo key
+  let photoKey = "";
+  try {
+    const actorFile = await getFile(OWNER, REPO, BRANCH, `actors/${key}.json`, env.GITHUB_TOKEN);
+    const actor = JSON.parse(actorFile.content || "{}");
+    photoKey = actor.photo || "";
+  } catch {
+    // no file, no photo
+  }
 
   const filesToCommit = [];
-  filesToCommit.push({ path: "actors.json", content: JSON.stringify(actors, null, 2) + "\n", encoding: "utf-8" });
 
-  if (actor.photo) {
-    const key = actor.photo;
-    const imagePath = `images/${key}.jpg`;
+  // Update the index (remove this actor)
+  index.splice(idx, 1);
+  filesToCommit.push({ path: "actors/index.json", content: JSON.stringify(index, null, 2) + "\n", encoding: "utf-8" });
 
+  // Remove from script.js if there's a photo
+  if (photoKey) {
     let scriptFile;
     try {
       scriptFile = await getFile(OWNER, REPO, BRANCH, "script.js", env.GITHUB_TOKEN);
     } catch (e) {
-      return json({ error: "Could not read repo files: " + e.message }, 502);
+      return json({ error: "Could not read script.js: " + e.message }, 502);
     }
 
     let scriptText;
     try {
-      scriptText = removeAsset(scriptFile.content, key);
+      scriptText = removeAsset(scriptFile.content, photoKey);
     } catch (e) {
       return json({ error: "Could not patch script.js: " + e.message }, 500);
     }
 
     filesToCommit.push({ path: "script.js", content: scriptText, encoding: "utf-8" });
-    filesToCommit.push({ path: imagePath, content: "", encoding: "base64" });
+    filesToCommit.push({ path: `images/${photoKey}.jpg`, content: "", encoding: "base64" });
   }
 
   let commitSha;
@@ -87,6 +96,10 @@ export async function onRequestPost({ request, env }) {
   return json({ ok: true, commit: commitSha });
 }
 
+function sanitizeKey(name) {
+  return name.replace(/[^A-Za-z0-9]/g, "");
+}
+
 function removeAsset(scriptText, key) {
   const marker = "var ASSETS = {";
   const start = scriptText.indexOf(marker);
@@ -94,7 +107,7 @@ function removeAsset(scriptText, key) {
   const closeIdx = scriptText.indexOf("\n};", start);
   if (closeIdx === -1) throw new Error("ASSETS block close not found");
 
-  const lineRe = new RegExp(`[,\n]\s*["']${key}["']\s*:\s*["'][^"']*["']`);
+  const lineRe = new RegExp(`[,\n]\\s*["']${key}["']\\s*:\\s*["'][^"']*["']`);
   const match = lineRe.exec(scriptText.slice(start, closeIdx));
   if (!match) return scriptText;
 
