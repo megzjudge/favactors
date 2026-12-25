@@ -1,5 +1,4 @@
 import { verifySession } from "../../_lib/auth.js";
-import { env } from "cloudflare:workers";
 
 export async function onRequestPost({ request, env }) {
   if (!(await verifySession(request, env.AUTH))) {
@@ -12,7 +11,7 @@ export async function onRequestPost({ request, env }) {
   const raw = await env.ACTORS.get("actors.json", "json");
   if (!raw) return json({ error: "actors.json not found" }, 500);
 
-  const idx = raw.findIndex(a => a.name === name);
+  const idx = raw.findIndex((a) => a.name === name);
   if (idx === -1) return json({ error: "Not found" }, 404);
 
   const actor = raw[idx];
@@ -31,4 +30,4 @@ function json(obj, status = 200) {
     status,
     headers: { "Content-Type": "application/json" },
   });
-}   
+}
