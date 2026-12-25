@@ -25,5 +25,32 @@
         "u": "https://www.themoviedb.org/movie/3064-chances-are"
       }
     ]
+  },
+  {
+    "name": "Richard Roxburgh",
+    "photo": "",
+    "initials": "RR",
+    "imdb": "https://www.imdb.com/name/nm0746896/",
+    "tmdb": "https://www.themoviedb.org/person/12206-richard-roxburgh",
+    "wiki": "https://en.wikipedia.org/wiki/Richard_Roxburgh",
+    "grokipedia": "https://grokipedia.com/page/Richard_Roxburgh",
+    "favs": [
+      {
+        "t": "Rake",
+        "u": "https://www.imdb.com/title/tt1587000/"
+      },
+      {
+        "t": "Van Helsing",
+        "u": "https://www.imdb.com/title/tt0338526/"
+      },
+      {
+        "t": "The League of Extraordinary Gentlemen",
+        "u": "https://www.themoviedb.org/movie/8698-the-league-of-extraordinary-gentlemen"
+      },
+      {
+        "t": "Moulin Rouge!",
+        "u": "https://www.themoviedb.org/movie/824-moulin-rouge"
+      }
+    ]
   }
 ]
