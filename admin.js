@@ -49,6 +49,7 @@
   var saveBtn = document.getElementById("saveBtn");
   var saveError = document.getElementById("saveError");
   var saveSuccess = document.getElementById("saveSuccess");
+  var deleteActorBtn = document.getElementById("deleteActorBtn");
 
   var lightbox = document.getElementById("lightbox");
   var lightboxImg = document.getElementById("lightboxImg");
@@ -64,9 +65,9 @@
 
   var allActors = [];
   var searchResults = [];
-  var selectedImage = null; // { thumbnail, full }
+  var selectedImage = null;
   var currentCredits = [];
-  var editingActor = null; // the actor object currently loaded for edit, or null when adding new
+  var editingActor = null;
 
   function sanitizeKey(name) {
     return name.replace(/[^A-Za-z0-9]/g, "");
@@ -154,6 +155,7 @@
 
   function populateForm(actor) {
     editingActor = actor;
+    deleteActorBtn.hidden = false;
     nameInput.value = actor.name || "";
     initialsInput.value = actor.initials || "";
     imdbInput.value = actor.imdb || "";
@@ -176,6 +178,7 @@
 
   function resetForm() {
     editingActor = null;
+    deleteActorBtn.hidden = true;
     actorForm.reset();
     favsList.innerHTML = "";
     addFavRow();
@@ -794,6 +797,39 @@
         saveBtn.textContent = "Save actor";
         saveBtn.disabled = false;
         showError(saveError, "Save failed");
+      });
+  });
+
+  deleteActorBtn.addEventListener("click", function () {
+    if (!editingActor) return;
+    var name = editingActor.name;
+    if (!confirm('Delete "' + name + '"? This cannot be undone.')) return;
+
+    deleteActorBtn.disabled = true;
+    deleteActorBtn.textContent = "Deleting…";
+
+    fetch("/api/delete-actor", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: name }),
+    })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+      .then(function (res) {
+        deleteActorBtn.textContent = "Delete actor";
+        deleteActorBtn.disabled = false;
+        if (!res.ok) {
+          showError(saveError, res.data.error || "Delete failed");
+          return;
+        }
+        saveSuccess.textContent = "Deleted " + name + " — commit " + res.data.commit.slice(0, 7);
+        saveSuccess.hidden = false;
+        resetForm();
+        loadActorsList();
+      })
+      .catch(function () {
+        deleteActorBtn.textContent = "Delete actor";
+        deleteActorBtn.disabled = false;
+        showError(saveError, "Delete failed");
       });
   });
 
