@@ -25,5 +25,24 @@
         "u": "https://www.themoviedb.org/movie/9352-eurotrip"
       }
     ]
+  },
+  {
+    "name": "Vincent D'Onofrio",
+    "photo": "",
+    "initials": "VO",
+    "imdb": "https://www.imdb.com/name/nm0000352/",
+    "tmdb": "https://www.themoviedb.org/person/7132-vincent-d-onofrio",
+    "wiki": "https://en.wikipedia.org/wiki/Vincent_D%27Onofrio",
+    "grokipedia": "https://grokipedia.com/page/Vincent_D%27Onofrio",
+    "favs": [
+      {
+        "t": "Law & Order: Criminal Intent",
+        "u": "https://www.imdb.com/title/tt0275140/"
+      },
+      {
+        "t": "Men in Black",
+        "u": "https://www.themoviedb.org/movie/607-men-in-black"
+      }
+    ]
   }
 ]
