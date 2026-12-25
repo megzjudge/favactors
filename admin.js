@@ -129,28 +129,33 @@
   /* ---------- actor picker (add new / edit existing) ---------- */
 
   function loadActorsList() {
-    fetch("actors.json")
+    fetch("actors/index.json")
       .then(function (r) { return r.json(); })
       .then(function (data) {
-        allActors = data;
-        var sorted = data
-          .map(function (a, idx) { return { actor: a, idx: idx }; })
-          .sort(function (a, b) { return a.actor.name.localeCompare(b.actor.name); });
+        allActors = data; // array of {key, name}
         actorPicker.innerHTML = '<option value="">+ Add new actor</option>';
-        sorted.forEach(function (entry) {
+        data.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).forEach(function (entry) {
           var opt = document.createElement("option");
-          opt.value = entry.idx;
-          opt.textContent = entry.actor.name;
+          opt.value = entry.key;
+          opt.textContent = entry.name;
           actorPicker.appendChild(opt);
         });
       })
-      .catch(function () { /* public file; non-fatal if it fails to load */ });
+      .catch(function () { /* non-fatal */ });
   }
-
+  
   actorPicker.addEventListener("change", function () {
-    var idx = actorPicker.value;
-    if (idx === "") { resetForm(); return; }
-    populateForm(allActors[Number(idx)]);
+    var key = actorPicker.value;
+    if (key === "") { resetForm(); return; }
+    fetch("actors/" + key + ".json")
+      .then(function (r) { return r.json(); })
+      .then(function (actor) {
+        populateForm(actor);
+      })
+      .catch(function () {
+        // file missing or corrupt — reset and let the user pick another
+        resetForm();
+      });
   });
 
   function populateForm(actor) {
