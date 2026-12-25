@@ -45,7 +45,8 @@
   "ChrisEvans": "images/ChrisEvans.jpg",
   "RyanPhillippe": "images/RyanPhillippe.jpg",
   "AlexanderSiddig": "images/AlexanderSiddig.jpg",
-  "FlorencePugh": "images/FlorencePugh.jpg"
+  "FlorencePugh": "images/FlorencePugh.jpg",
+  "CillianMurphy": "images/CillianMurphy.jpg"
 };
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
