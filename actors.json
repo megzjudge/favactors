@@ -131,7 +131,7 @@
         "u": "https://www.imdb.com/title/tt0399295/"
       },
       {
-        "t": "ÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂª Thirty Seconds to Mars",
+        "t": "ÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂª Thirty Seconds to Mars",
         "u": "https://www.youtube.com/watch?v=8yvGCAvOAfM"
       }
     ]
@@ -706,7 +706,7 @@
   },
   {
     "name": "Chris Evans",
-    "photo": "ChridEvans",
+    "photo": "ChrisEvans",
     "initials": "CE",
     "imdb": "https://www.imdb.com/name/nm0262635/",
     "tmdb": "https://www.themoviedb.org/person/16828-chris-evans",
@@ -716,6 +716,14 @@
       {
         "t": "Push",
         "u": "https://www.imdb.com/title/tt0465580/"
+      },
+      {
+        "t": "Knives Out",
+        "u": "https://www.themoviedb.org/movie/546554-knives-out"
+      },
+      {
+        "t": "Scott Pilgrim vs. the World",
+        "u": "https://www.themoviedb.org/movie/22538-scott-pilgrim-vs-the-world"
       }
     ]
   },
