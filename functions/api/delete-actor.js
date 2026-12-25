@@ -30,9 +30,13 @@ export async function onRequestPost({ request, env }) {
 
   let actors;
   try {
-    actors = JSON.parse(actorsFile.content);
+    actors = JSON.parse(actorsFile.content || "[]");
   } catch (e) {
-    return json({ error: "actors.json is not valid JSON: " + e.message }, 500);
+    if (!actorsFile.content.trim()) {
+      actors = [];
+    } else {
+      return json({ error: "actors.json is not valid JSON: " + e.message }, 500);
+    }
   }
 
   const idx = actors.findIndex((a) => a.name.toLowerCase() === name.toLowerCase());
