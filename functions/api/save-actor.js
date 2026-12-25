@@ -24,30 +24,44 @@ export async function onRequestPost({ request, env }) {
   const imageData = (body.imageData || "").trim();
   if (!name) return json({ error: "Name is required" }, 400);
 
-  let actorsFile;
+  const key = sanitizeKey(name);
+  if (!key) return json({ error: "Name produced an empty key" }, 400);
+
+  // Read the index
+  let indexFile;
   try {
-    actorsFile = await getFile(OWNER, REPO, BRANCH, "actors.json", env.GITHUB_TOKEN);
+    indexFile = await getFile(OWNER, REPO, BRANCH, "actors/index.json", env.GITHUB_TOKEN);
   } catch (e) {
-    return json({ error: "Could not read repo files: " + e.message }, 502);
+    return json({ error: "Could not read index: " + e.message }, 502);
   }
 
-  let actors;
+  let index;
   try {
-    actors = JSON.parse(actorsFile.content || "[]");
+    index = JSON.parse(indexFile.content || "[]");
   } catch (e) {
-    if (!actorsFile.content.trim()) {
-      actors = [];
-    } else {
-      return json({ error: "actors.json is not valid JSON: " + e.message }, 500);
+    if (!indexFile.content.trim()) index = [];
+    else return json({ error: "actors/index.json is not valid JSON: " + e.message }, 500);
+  }
+
+  // Determine if this is an update or a new actor
+  const matchKey = originalName ? sanitizeKey(originalName) : key;
+  const existingIdx = index.findIndex((a) => a.key === matchKey);
+  const isUpdate = existingIdx >= 0;
+
+  // Read the existing actor file if updating
+  let existingPhoto = "";
+  if (isUpdate) {
+    try {
+      const actorFile = await getFile(OWNER, REPO, BRANCH, `actors/${matchKey}.json`, env.GITHUB_TOKEN);
+      const existingActor = JSON.parse(actorFile.content || "{}");
+      existingPhoto = existingActor.photo || "";
+    } catch {
+      // File missing or unreadable — treat as no photo
     }
   }
 
-  const matchName = originalName || name;
-  const existingIdx = actors.findIndex((a) => a.name.toLowerCase() === matchName.toLowerCase());
-  const existingEntry = existingIdx >= 0 ? actors[existingIdx] : null;
-
   const filesToCommit = [];
-  let key;
+  let photoKey;
 
   if (imageData) {
     let imageByteLength;
@@ -60,15 +74,14 @@ export async function onRequestPost({ request, env }) {
       return json({ error: "Cropped image too large" }, 400);
     }
 
-    key = sanitizeKey(name);
-    if (!key) return json({ error: "Name produced an empty key" }, 400);
+    photoKey = key;
     const imagePath = `images/${key}.jpg`;
 
     let scriptFile;
     try {
       scriptFile = await getFile(OWNER, REPO, BRANCH, "script.js", env.GITHUB_TOKEN);
     } catch (e) {
-      return json({ error: "Could not read repo files: " + e.message }, 502);
+      return json({ error: "Could not read script.js: " + e.message }, 502);
     }
 
     let scriptText;
@@ -81,12 +94,12 @@ export async function onRequestPost({ request, env }) {
     filesToCommit.push({ path: "script.js", content: scriptText, encoding: "utf-8" });
     filesToCommit.push({ path: imagePath, content: imageData, encoding: "base64" });
   } else {
-    key = (existingEntry && existingEntry.photo) || "";
+    photoKey = existingPhoto;
   }
 
   const entry = {
     name,
-    photo: key,
+    photo: photoKey,
     initials: (body.initials || "").trim(),
     imdb: (body.imdb || "").trim(),
     tmdb: (body.tmdb || "").trim(),
@@ -99,12 +112,16 @@ export async function onRequestPost({ request, env }) {
       : [],
   };
 
-  if (existingIdx >= 0) {
-    actors[existingIdx] = entry;
+  // Write the actor's own file
+  filesToCommit.push({ path: `actors/${key}.json`, content: JSON.stringify(entry, null, 2) + "\n", encoding: "utf-8" });
+
+  // Update the index
+  if (isUpdate) {
+    index[existingIdx] = { key, name };
   } else {
-    actors.push(entry);
+    index.push({ key, name });
   }
-  filesToCommit.unshift({ path: "actors.json", content: JSON.stringify(actors, null, 2) + "\n", encoding: "utf-8" });
+  filesToCommit.push({ path: "actors/index.json", content: JSON.stringify(index, null, 2) + "\n", encoding: "utf-8" });
 
   let commitSha;
   try {
@@ -114,13 +131,13 @@ export async function onRequestPost({ request, env }) {
       BRANCH,
       env.GITHUB_TOKEN,
       filesToCommit,
-      `admin: ${existingIdx >= 0 ? "update" : "add"} ${name}`
+      `admin: ${isUpdate ? "update" : "add"} ${name}`
     );
   } catch (e) {
     return json({ error: "Commit failed: " + e.message }, 502);
   }
 
-  return json({ ok: true, commit: commitSha, key, updated: existingIdx >= 0 });
+  return json({ ok: true, commit: commitSha, key, updated: isUpdate });
 }
 
 function sanitizeKey(name) {
