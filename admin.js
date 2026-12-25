@@ -21,7 +21,6 @@
   var grokipediaInput = document.getElementById("grokipedia");
   var autofillLinksBtn = document.getElementById("autofillLinksBtn");
   var autofillStatus = document.getElementById("autofillStatus");
-  var searchImdbBtn = document.getElementById("searchImdbBtn");
   var openUrlBtns = document.querySelectorAll(".open-url-btn");
   var favsList = document.getElementById("favsList");
   var addFavBtn = document.getElementById("addFavBtn");
@@ -50,6 +49,7 @@
   var saveError = document.getElementById("saveError");
   var saveSuccess = document.getElementById("saveSuccess");
   var deleteActorBtn = document.getElementById("deleteActorBtn");
+  var searchTmdbBtn = document.getElementById("searchTmdbBtn");
 
   var lightbox = document.getElementById("lightbox");
   var lightboxImg = document.getElementById("lightboxImg");
@@ -295,7 +295,7 @@
   function updateNameDependentBtns() {
     var hasName = nameInput.value.trim().length > 0;
     autofillLinksBtn.disabled = !hasName;
-    searchImdbBtn.disabled = !hasName;
+    searchTmdbBtn.disabled = !hasName;
   }
 
   autofillLinksBtn.addEventListener("click", function () {
@@ -327,10 +327,10 @@
       });
   });
 
-  searchImdbBtn.addEventListener("click", function () {
+  searchTmdbBtn.addEventListener("click", function () {
     var name = nameInput.value.trim();
     if (!name) return;
-    window.open("https://www.imdb.com/find/?q=" + encodeURIComponent(name) + "&s=nm", "_blank", "noopener,noreferrer");
+    window.open("https://www.themoviedb.org/search/person?query=" + encodeURIComponent(name), "_blank", "noopener,noreferrer");
   });
 
   Array.prototype.forEach.call(openUrlBtns, function (btn) {
