@@ -56,7 +56,7 @@
   })();
 
   /* ---------- spiral layout ---------- */
-  fetch('actors/index.json')
+  fetch('index.json')
     .then(function(res){ return res.json(); })
     .then(function(index){
       var promises = index.map(function(entry){
