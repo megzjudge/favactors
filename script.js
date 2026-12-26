@@ -1,53 +1,11 @@
 (function(){
   "use strict";
 
-  var ASSETS = {
-  "imdb": "images/imdb.png",
-  "tmdb": "images/tmdb.png",
-  "wikipedia": "images/wikipedia.png",
-  "JamesSpader": "images/JamesSpader.jpg",
-  "CatherineZetaJones": "images/CatherineZetaJones.jpg",
-  "JohnnyDepp": "images/JohnnyDepp.jpg",
-  "SalmaHayek": "images/SalmaHayek.jpg",
-  "JasonStatham": "images/JasonStatham.jpg",
-  "AnnaPaquin": "images/AnnaPaquin.jpg",
-  "JaredLeto": "images/JaredLeto.jpg",
-  "NatashaLyonne": "images/NatashaLyonne.jpg",
-  "EdwardNorton": "images/EdwardNorton.jpg",
-  "HaydenPanettiere": "images/HaydenPanettiere.jpg",
-  "IainGlen": "images/IainGlen.jpg",
-  "VinDiesel": "images/VinDiesel.jpg",
-  "MillaJovovich": "images/MillaJovovich.jpg",
-  "MichelleRodriguez": "images/MichelleRodriguez.jpg",
-  "RichardRoxburgh": "images/RichardRoxburgh.jpg",
-  "IanMcShane": "images/IanMcShane.jpg",
-  "VincentDOnofrio": "images/VincentDOnofrio.jpg",
-  "TomHardy": "images/TomHardy.jpg",
-  "KevinSpacey": "images/KevinSpacey.jpg",
-  "HugoWeaving": "images/HugoWeaving.jpg",
-  "EvaMendes": "images/EvaMendes.jpg",
-  "RobertDowneyJr": "images/RobertDowneyJr.jpg",
-  "FionaDourif": "images/FionaDourif.jpg",
-  "AidanGallagher": "images/AidanGallagher.jpg",
-  "RobertSheehan": "images/RobertSheehan.jpg",
-  "KateBeckinsale": "images/KateBeckinsale.jpg",
-  "StuartTownsend": "images/StuartTownsend.jpg",
-  "JohnNoble": "images/JohnNoble.jpg",
-  "JamieCampbellBower": "images/JamieCampbellBower.jpg",
-  "TheoJames": "images/TheoJames.jpg",
-  "DavidSuchet": "images/DavidSuchet.jpg",
-  "VinnieJones": "images/VinnieJones.jpg",
-  "HughJackman": "images/HughJackman.jpg",
-  "JohnNettles": "images/JohnNettles.jpg",
-  "JensenAckles": "images/JensenAckles.jpg",
-  "JohnHannah": "images/JohnHannah.jpg",
-  "HaydenChristensen": "images/HaydenChristensen.jpg",
-  "ChrisEvans": "images/ChrisEvans.jpg",
-  "RyanPhillippe": "images/RyanPhillippe.jpg",
-  "AlexanderSiddig": "images/AlexanderSiddig.jpg",
-  "FlorencePugh": "images/FlorencePugh.jpg",
-  "CillianMurphy": "images/CillianMurphy.jpg"
-};
+  var LINK_ICONS = {
+    "imdb": "images/imdb.png",
+    "tmdb": "images/tmdb.png",
+    "wikipedia": "images/wikipedia.png"
+  };
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -98,10 +56,16 @@
   })();
 
   /* ---------- spiral layout ---------- */
-  fetch('actors.json')
+  fetch('actors/index.json')
     .then(function(res){ return res.json(); })
+    .then(function(index){
+      var promises = index.map(function(entry){
+        return fetch('actors/' + entry.key + '.json').then(function(r){ return r.json(); });
+      });
+      return Promise.all(promises);
+    })
     .then(init)
-    .catch(function(err){ console.error('Failed to load actors.json', err); });
+    .catch(function(err){ console.error('Failed to load actors', err); });
 
   function init(ACTORS){
   var stage = document.getElementById('stage');
@@ -145,7 +109,7 @@
 
     if (actor.photo){
       cardPortrait.className = 'card-portrait';
-      cardPortrait.style.backgroundImage = 'url(' + ASSETS[actor.photo] + ')';
+      cardPortrait.style.backgroundImage = 'url(images/' + actor.photo + '.jpg)';
       cardPortrait.innerHTML = '';
     } else {
       cardPortrait.className = 'card-portrait sigil';
@@ -168,9 +132,9 @@
       a.rel = 'noopener noreferrer';
       a.className = 'icon-link';
       a.setAttribute('aria-label', pair[2]);
-      if (ASSETS[pair[0]]){
+      if (LINK_ICONS[pair[0]]){
         var img = document.createElement('img');
-        img.src = ASSETS[pair[0]];
+        img.src = LINK_ICONS[pair[0]];
         img.alt = pair[2];
         a.appendChild(img);
       } else {
@@ -231,7 +195,7 @@
     el.setAttribute('aria-label', p.actor.name);
 
     if (p.actor.photo){
-      el.style.backgroundImage = 'url(' + ASSETS[p.actor.photo] + ')';
+      el.style.backgroundImage = 'url(images/' + p.actor.photo + '.jpg)';
     } else {
       var span = document.createElement('span');
       span.className = 'initials';
