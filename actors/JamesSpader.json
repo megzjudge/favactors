@@ -1,1 +1,19 @@
-
+{
+  "name": "James Spader",
+  "photo": "JamesSpader",
+  "initials": "JS",
+  "imdb": "https://www.imdb.com/name/nm0000652/",
+  "tmdb": "https://www.themoviedb.org/person/9273-james-spader",
+  "wiki": "https://en.wikipedia.org/wiki/James_Spader",
+  "grokipedia": "https://grokipedia.com/page/James_Spader",
+  "favs": [
+    {
+      "t": "Boston Legal",
+      "u": "https://www.imdb.com/title/tt0402711/"
+    },
+    {
+      "t": "Stargate",
+      "u": "https://www.imdb.com/title/tt0111282/"
+    }
+  ]
+}
