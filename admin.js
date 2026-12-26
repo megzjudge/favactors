@@ -129,7 +129,7 @@
   /* ---------- actor picker (add new / edit existing) ---------- */
 
   function loadActorsList() {
-    fetch("actors/index.json")
+    fetch("index.json")
       .then(function (r) { return r.json(); })
       .then(function (data) {
         allActors = data; // array of {key, name}
