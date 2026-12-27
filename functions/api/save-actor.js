@@ -30,7 +30,7 @@ export async function onRequestPost({ request, env }) {
   // Read the index
   let indexFile;
   try {
-    indexFile = await getFile(OWNER, REPO, BRANCH, "actors/index.json", env.GITHUB_TOKEN);
+    indexFile = await getFile(OWNER, REPO, BRANCH, "index.json", env.GITHUB_TOKEN);
   } catch (e) {
     return json({ error: "Could not read index: " + e.message }, 502);
   }
@@ -40,7 +40,7 @@ export async function onRequestPost({ request, env }) {
     index = JSON.parse(indexFile.content || "[]");
   } catch (e) {
     if (!indexFile.content.trim()) index = [];
-    else return json({ error: "actors/index.json is not valid JSON: " + e.message }, 500);
+    else return json({ error: "index.json is not valid JSON: " + e.message }, 500);
   }
 
   // Determine if this is an update or a new actor
@@ -121,7 +121,7 @@ export async function onRequestPost({ request, env }) {
   } else {
     index.push({ key, name });
   }
-  filesToCommit.push({ path: "actors/index.json", content: JSON.stringify(index, null, 2) + "\n", encoding: "utf-8" });
+  filesToCommit.push({ path: "index.json", content: JSON.stringify(index, null, 2) + "\n", encoding: "utf-8" });
 
   let commitSha;
   try {
