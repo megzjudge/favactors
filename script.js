@@ -60,11 +60,15 @@
     .then(function(res){ return res.json(); })
     .then(function(index){
       var promises = index.map(function(entry){
-        return fetch('actors/' + entry.key + '.json').then(function(r){ return r.json(); });
+        return fetch('actors/' + entry.key + '.json')
+          .then(function(r){ return r.json(); })
+          .catch(function(){ return null; });
       });
       return Promise.all(promises);
     })
-    .then(init)
+    .then(function(actors){
+      init(actors.filter(function(a){ return a !== null; }));
+    })
     .catch(function(err){ console.error('Failed to load actors', err); });
 
   function init(ACTORS){
